@@ -58,3 +58,21 @@ one_to_ten_odds_tens = torch.arange(1, 11, 2)  # tensor([1, 3, 5, 7, 9])
 one_to_ten_tens_zeros = torch.zeros_like(
     input=one_to_ten_tens
 )  # tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+
+
+# tensor datatypes
+
+float_32_tens = torch.tensor(
+    [3.0, 6.0, 9.0],
+    dtype=None,  # What the data-type of the tensor is (e.g. float32 or float16)
+    device=None,  # What device the tensor will run on (e.g. cuda or cpu or gpu)
+    requires_grad=False,
+)  # show if we want python to track the gradiant operations.
+
+
+print(float_32_tens.dtype)  # torch.float32
+
+# Changing the tensor data type
+float_16_tens = float_32_tens.type(
+    torch.float16
+)  # tensor([3., 6., 9.], dtype=torch.float16)
