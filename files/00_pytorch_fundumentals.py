@@ -14,10 +14,20 @@ vector = torch.tensor([7, 7])
 print(vector.ndim, vector.shape)  # 1 , torch.Size([2])
 
 # MATRIX
-MATRIX = torch.tensor([[7, 8], [9, 10]])
-print(MATRIX.ndim, MATRIX.shape)  # 2 , torch.Size([2, 2])
+matrix = torch.tensor([[7, 8], [9, 10]])
+print(matrix.ndim, matrix.shape)  # 2 , torch.Size([2, 2])
 
 
 # TENSOR
-TENSOR = torch.tensor([[[1, 2, 3], [4, 5, 6], [7, 8, 9]]])
-print(TENSOR.ndim, TENSOR.shape)  # 3 , torch.Size([1, 3, 3])
+tensor = torch.tensor([[[1, 2, 3], [4, 5, 6], [7, 8, 9]]])
+print(tensor.ndim, tensor.shape)  # 3 , torch.Size([1, 3, 3])
+
+# Create Random tensors
+random_tens = torch.rand(3, 4)
+print(random_tens)
+print(random_tens.ndim, random_tens.shape)  # 2 , torch.Size([3, 4])
+
+# image size random tensors be like ..
+image_size_tensor = torch.rand(
+    [3, 244, 244]
+)  # Color channel, width, height where color channel is (R,G,B)
