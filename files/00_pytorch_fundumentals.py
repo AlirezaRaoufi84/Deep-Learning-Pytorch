@@ -29,5 +29,19 @@ print(random_tens.ndim, random_tens.shape)  # 2 , torch.Size([3, 4])
 
 # image size random tensors be like ..
 image_size_tensor = torch.rand(
-    [3, 244, 244]
+    size=([3, 244, 244])
 )  # Color channel, width, height where color channel is (R,G,B)
+
+
+# zeros and ones tensor
+all_zero_tens = torch.zeros(size=([3, 4]))
+""" tensor([
+        [0., 0., 0., 0.],
+        [0., 0., 0., 0.],
+        [0., 0., 0., 0.]])"""
+
+all_ones_tens = torch.ones(size=([3, 4]))
+"""tensor([
+        [1., 1., 1., 1.],
+        [1., 1., 1., 1.],
+        [1., 1., 1., 1.]])"""
