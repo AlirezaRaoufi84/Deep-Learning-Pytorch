@@ -45,3 +45,16 @@ all_ones_tens = torch.ones(size=([3, 4]))
         [1., 1., 1., 1.],
         [1., 1., 1., 1.],
         [1., 1., 1., 1.]])"""
+
+
+# Creating a range of tensors and tensors-like
+# range
+one_to_ten_tens = torch.arange(
+    1, 11
+)  # tensor([ 1,  2,  3,  4,  5,  6,  7,  8,  9, 10])
+one_to_ten_odds_tens = torch.arange(1, 11, 2)  # tensor([1, 3, 5, 7, 9])
+
+# tensor-like
+one_to_ten_tens_zeros = torch.zeros_like(
+    input=one_to_ten_tens
+)  # tensor([0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
