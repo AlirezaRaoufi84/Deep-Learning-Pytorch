@@ -76,3 +76,11 @@ print(float_32_tens.dtype)  # torch.float32
 float_16_tens = float_32_tens.type(
     torch.float16
 )  # tensor([3., 6., 9.], dtype=torch.float16)
+
+# getting info from a tensor
+some_tens = torch.rand(3, 4)
+print(
+    f"some_tens data-type is : {some_tens.dtype}\nits {some_tens.shape} tensor\nit also runs on {some_tens.device}"
+)
+
+# Manipulating tensors (tensor operators)
