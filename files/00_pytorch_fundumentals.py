@@ -95,3 +95,10 @@ matrix_mul = torch.matmul(tensor, tensor)  # 14
 # manual : 1*1 + 2*2 + 3*3 =  14
 normal_mul = torch.mul(tensor, tensor)  # tensor([1, 4, 9])
 # manual = [1*1 , 2*2 , 3*3] = ([1,4,9])
+
+""" torch.matmul(torch.rand(3,2) , torch.rand(3,2)) 
+most common error won`t work
+
+torch.matmul(torch.rand(3,2) , torch.rand(2,3)) 
+correct form will work
+ """
