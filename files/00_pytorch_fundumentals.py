@@ -84,3 +84,8 @@ print(
 )
 
 # Manipulating tensors (tensor operators)
+
+tensor = torch.tensor([1, 2, 3])
+tensor + 10  # torch.add(tensor , 10) out:tensor([11, 12, 13])
+tensor * 10  # torch.mul(tensor , 10) out:tensor([10, 20, 30])
+tensor - 10  # torch.subtract(tensor , 10) out:tensor([-9, -8, -7])
