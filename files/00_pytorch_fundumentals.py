@@ -89,3 +89,9 @@ tensor = torch.tensor([1, 2, 3])
 tensor + 10  # torch.add(tensor , 10) out:tensor([11, 12, 13])
 tensor * 10  # torch.mul(tensor , 10) out:tensor([10, 20, 30])
 tensor - 10  # torch.subtract(tensor , 10) out:tensor([-9, -8, -7])
+
+# Matrix Multiplication (dot product)
+matrix_mul = torch.matmul(tensor, tensor)  # 14
+# manual : 1*1 + 2*2 + 3*3 =  14
+normal_mul = torch.mul(tensor, tensor)  # tensor([1, 4, 9])
+# manual = [1*1 , 2*2 , 3*3] = ([1,4,9])
