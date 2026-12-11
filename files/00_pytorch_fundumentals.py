@@ -118,3 +118,7 @@ x.type(torch.float32).mean()  # fixed (43.5000)
 x.sum()  # 261 => torch.sum(x)
 x.std()  # error again =>
 x.type(torch.float32).std()  # fixed (31.8041) => torch.std(x)
+
+# To know in what index the min or max is, we should use `argmin() or argmax()`.
+x.argmax()  # index 5 => 86
+x.argmin()  # index 0 => 1
