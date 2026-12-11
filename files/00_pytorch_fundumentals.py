@@ -122,3 +122,17 @@ x.type(torch.float32).std()  # fixed (31.8041) => torch.std(x)
 # To know in what index the min or max is, we should use `argmin() or argmax()`.
 x.argmax()  # index 5 => 86
 x.argmin()  # index 0 => 1
+
+# Reshaping, stacking, squeezing, and unsqueezing tensors
+
+x = torch.arange(1, 11)
+x_reshaped = torch.reshape(x, (5, 2))
+print(x, "\n", x_reshaped)
+"""
+tensor([ 1,  2,  3,  4,  5,  6,  7,  8,  9, 10]) => x
+tensor([[ 1,  2],
+        [ 3,  4],
+        [ 5,  6],
+        [ 7,  8],
+        [ 9, 10]]) => x_reshaped
+        """
