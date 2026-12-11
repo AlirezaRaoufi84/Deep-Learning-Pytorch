@@ -136,3 +136,22 @@ tensor([[ 1,  2],
         [ 7,  8],
         [ 9, 10]]) => x_reshaped
         """
+x_stacked = torch.stack((x, x, x, x, x), dim=0)
+"""
+tensor([[ 1,  2,  3,  4,  5,  6,  7,  8,  9, 10],
+        [ 1,  2,  3,  4,  5,  6,  7,  8,  9, 10],
+        [ 1,  2,  3,  4,  5,  6,  7,  8,  9, 10],
+        [ 1,  2,  3,  4,  5,  6,  7,  8,  9, 10],
+        [ 1,  2,  3,  4,  5,  6,  7,  8,  9, 10]]) => x_stacked
+        """
+x_unsqueeze = torch.unsqueeze(x, dim=0)  # adds an extra dim
+x_squeeze = torch.squeeze(x)  # removes all single dims
+
+print(
+    f"the original shape of x is {x.shape} but with unsqueeze method will be {x_unsqueeze.shape}.\nusing squeeze will set the shape to {x_squeeze.shape}"
+)
+
+"""
+the original shape of x is torch.Size([10]) but with unsqueeze method will be torch.Size([1, 10]).
+using squeeze will set the shape to torch.Size([10])
+"""
