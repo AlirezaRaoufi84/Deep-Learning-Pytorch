@@ -155,3 +155,8 @@ print(
 the original shape of x is torch.Size([10]) but with unsqueeze method will be torch.Size([1, 10]).
 using squeeze will set the shape to torch.Size([10])
 """
+x = torch.randn([2, 3, 5])
+x_permute = torch.permute(x, dims=[2, 0, 1])
+print(x.shape, x_permute.shape)  # (torch.Size([2, 3, 5]), torch.Size([5, 2, 3]))
+
+# Permute will rearrange the size and shape in the tensor input the way we want.
