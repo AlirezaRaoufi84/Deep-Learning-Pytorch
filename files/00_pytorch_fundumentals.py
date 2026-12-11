@@ -107,3 +107,14 @@ tensorB = torch.rand(3, 2)
 
 mm_tensor = torch.mm(tensorA, tensorB)  # error
 mm_tensor = torch.mm(tensorA, tensorB.T)  # to fix we use T as in transpose
+
+# Tensor aggregation
+x = torch.arange(1, 101, 17)
+
+x.min()  # 1 , => torch.min(x)
+x.max()  # 86 => torch.max(x)
+x.mean()  # error Because of the data type to fix we should Change it to a floating data type.
+x.type(torch.float32).mean()  # fixed (43.5000)
+x.sum()  # 261 => torch.sum(x)
+x.std()  # error again =>
+x.type(torch.float32).std()  # fixed (31.8041) => torch.std(x)
