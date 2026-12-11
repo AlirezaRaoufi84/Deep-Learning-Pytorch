@@ -160,3 +160,16 @@ x_permute = torch.permute(x, dims=[2, 0, 1])
 print(x.shape, x_permute.shape)  # (torch.Size([2, 3, 5]), torch.Size([5, 2, 3]))
 
 # Permute will rearrange the size and shape in the tensor input the way we want.
+
+# tensor indexing (it`s the same as numpy`)
+x = torch.arange(1, 10).reshape([1, 3, 3])
+
+print(x[0][0])  # tensor([1, 2, 3])
+print(x[0][2][1])  # tensor(8)
+print(x[1][0][0])  # error; becuse we have [1][3][3] shape
+print(x[0][1][-1])  # tensor(6); we can use -1 just like normal python
+
+print(x[:, :, 0])  # tensor([[1, 4, 7]]); all dims only index 0
+print(x[:, 1, :])  # tensor([[4, 5, 6]]); all dims index 1 list all elements
+print(x[:, -1])  # tensor([[7, 8, 9]]); all index last element
+print(x[:, :, -1])  # tensor([[3, 6, 9]]); all dims all lists the last element
