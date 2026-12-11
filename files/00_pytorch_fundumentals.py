@@ -102,3 +102,8 @@ most common error won`t work
 torch.matmul(torch.rand(3,2) , torch.rand(2,3)) 
 correct form will work
  """
+tensorA = torch.rand(3, 2)
+tensorB = torch.rand(3, 2)
+
+mm_tensor = torch.mm(tensorA, tensorB)  # error
+mm_tensor = torch.mm(tensorA, tensorB.T)  # to fix we use T as in transpose
