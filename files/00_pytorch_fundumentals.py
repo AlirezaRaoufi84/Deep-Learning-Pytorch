@@ -173,3 +173,17 @@ print(x[:, :, 0])  # tensor([[1, 4, 7]]); all dims only index 0
 print(x[:, 1, :])  # tensor([[4, 5, 6]]); all dims index 1 list all elements
 print(x[:, -1])  # tensor([[7, 8, 9]]); all index last element
 print(x[:, :, -1])  # tensor([[3, 6, 9]]); all dims all lists the last element
+
+# tensor & Numpy
+array = np.arange(1.0, 11.0)
+tensor = torch.from_numpy(array).type(torch.float32)
+print(array.dtype, tensor.dtype)  # (dtype('float64'), torch.float32)
+# numpy defult dtype: float62 & tensor defult dtype: float32
+# numpy to tensor
+tensor = torch.ones([3, 2])
+tensor_to_numpy = tensor.numpy()
+print(
+    f"our tensor var :{tensor.__class__} and data type :{tensor.dtype}\nour tensor_to_numpy var:{tensor_to_numpy.__class__} and data type :{tensor_to_numpy.dtype}"
+)
+"""our tensor var :<class 'torch.Tensor'> and data type :torch.float32
+our tensor_to_numpy var:<class 'numpy.ndarray'> and data type :float32"""
