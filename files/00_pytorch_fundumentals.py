@@ -211,3 +211,4 @@ tensor([[True, True, True],
         [True, True, True],
         [True, True, True]])
         """
+device = "cuda" if torch.cuda.is_available() else "cpu"  # we run on cpu
