@@ -212,3 +212,20 @@ tensor([[True, True, True],
         [True, True, True]])
         """
 device = "cuda" if torch.cuda.is_available() else "cpu"  # we run on cpu
+
+# move tensors to gpu (if possible)
+tensor = torch.rand(3, 4)
+tensor_to_gpu = tensor.to(device)
+print(
+    tensor.device, tensor_to_gpu.device
+)  # cpu cpu ; we have not installed cuda loacally yet
+
+# If a tensor is on GPU, we can't use NumPy on it so to run it back on CPU :
+
+tensor_to_gpu = tensor_to_gpu.cpu().numpy()
+print(tensor_to_gpu)
+"""
+[[0.13318592 0.9345981  0.59357965 0.86940444]
+ [0.5677153  0.74109405 0.4294045  0.8854429 ]
+ [0.57390445 0.26658005 0.62744915 0.26963168]]
+ """
