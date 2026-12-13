@@ -187,3 +187,21 @@ print(
 )
 """our tensor var :<class 'torch.Tensor'> and data type :torch.float32
 our tensor_to_numpy var:<class 'numpy.ndarray'> and data type :float32"""
+
+# Reproducbility
+
+random_tensA = torch.rand(3, 3)
+random_tensB = torch.rand(3, 3)
+print(random_tensA == random_tensB)
+"""
+tensor([[False, False, False],
+        [False, False, False],
+        [False, False, False]])
+"""
+# adding a random seed
+random_seed = 42  # 42 is a common one
+torch.manual_seed(random_seed)
+random_tensD = torch.rand(3, 3)
+torch.manual_seed(random_seed)
+random_tensC = torch.rand(3, 3)
+print(random_tensC == random_tensD)
