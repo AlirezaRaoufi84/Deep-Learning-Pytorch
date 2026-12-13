@@ -202,6 +202,12 @@ tensor([[False, False, False],
 random_seed = 42  # 42 is a common one
 torch.manual_seed(random_seed)
 random_tensD = torch.rand(3, 3)
+
 torch.manual_seed(random_seed)
 random_tensC = torch.rand(3, 3)
 print(random_tensC == random_tensD)
+"""
+tensor([[True, True, True],
+        [True, True, True],
+        [True, True, True]])
+        """
