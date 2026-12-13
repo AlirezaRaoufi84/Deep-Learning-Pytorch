@@ -229,3 +229,22 @@ print(tensor_to_gpu)
  [0.5677153  0.74109405 0.4294045  0.8854429 ]
  [0.57390445 0.26658005 0.62744915 0.26963168]]
  """
+# End of PyTorch Fundamentals
+
+# Some exercises to summarize this section.
+random_tens = torch.rand(7, 7)
+random_tens = torch.mm(random_tens, torch.rand(1, 7).T)
+
+random_seed = 0
+torch.manual_seed(random_seed)
+random_tensB = torch.rand(7, 7)
+random_tensB = torch.mm(random_tensB, torch.rand(1, 7).T)
+
+print(
+    f"The minimum value of this variable is :{random_tensB.min().item():.3f} and it`s index is {random_tensB.argmin()}\nThe maximum value of this variable is :{random_tensB.max().item():.3f} and it`s index is {random_tensB.argmax()}\nIt runs on {random_tensB.device}"
+)
+"""
+The minimum value of this variable is :1.707 and it`s index is 4
+The maximum value of this variable is :3.048 and it`s index is 3
+It runs on cpu
+"""
