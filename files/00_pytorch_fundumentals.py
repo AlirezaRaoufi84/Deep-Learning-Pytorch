@@ -248,3 +248,7 @@ The minimum value of this variable is :1.707 and it`s index is 4
 The maximum value of this variable is :3.048 and it`s index is 3
 It runs on cpu
 """
+random_tens = torch.rand([1, 1, 10])
+random_tens.shape  # torch.Size([1, 1, 10])
+random_tens = random_tens.squeeze()
+random_tens.shape  # torch.Size([10])
