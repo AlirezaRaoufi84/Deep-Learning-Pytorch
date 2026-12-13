@@ -222,7 +222,7 @@ print(
 
 # If a tensor is on GPU, we can't use NumPy on it so to run it back on CPU :
 
-tensor_to_gpu = tensor_to_gpu.cpu().numpy()
+tensor_to_cpu = tensor_to_gpu.cpu().numpy()
 print(tensor_to_gpu)
 """
 [[0.13318592 0.9345981  0.59357965 0.86940444]
