@@ -24,3 +24,17 @@ x_train, y_train = x[:train_split], y[:train_split]
 x_test, y_test = x[train_split:], y[train_split:]
 
 print(len(x_train), len(y_train), len(y_test), len(y_test))  # 40 40 10 10
+
+
+# Visualize data.
+def plot(train_data, train_labels, test_data, test_labels, prediction):
+    plt.figure(figsize=(10, 7))
+    plt.scatter(train_data, train_labels, c="blue", s=4, label="Training data")
+    plt.scatter(test_data, test_labels, c="red", s=4, label="Testing data")
+    if prediction is not None:
+        plt.scatter(test_data, prediction, c="green", s=4, label="Prediction")
+    plt.legend()
+    plt.show()
+
+
+plot(x_train, y_train, x_test, y_test, None)
