@@ -38,3 +38,5 @@ def plot(train_data, train_labels, test_data, test_labels, prediction):
 
 
 plot(x_train, y_train, x_test, y_test, None)
+
+# 5 hours in
