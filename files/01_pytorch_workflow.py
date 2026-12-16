@@ -39,4 +39,16 @@ def plot(train_data, train_labels, test_data, test_labels, prediction):
 
 plot(x_train, y_train, x_test, y_test, None)
 
-# 5 hours in
+
+# Building model
+# Create linear regression model class
+class LinearRegressionModel(nn.Module):  # Base class for all neural network modules.
+    def __init__(self):
+        super().__init__()
+        self.weight = nn.parameter(
+            torch.randn(1, dtype=torch.float, requires_grad=True)
+        )
+        self.bias = nn.parameter(torch.randn(1, requires_grad=True, dtype=torch.float))
+
+        def forward(self, x: torch.Tensor) -> torch.Tensor:
+            return self.weight * x + bias
