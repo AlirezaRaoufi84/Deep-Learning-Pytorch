@@ -42,13 +42,23 @@ plot(x_train, y_train, x_test, y_test, None)
 
 # Building model
 # Create linear regression model class
-class LinearRegressionModel(nn.Module):  # Base class for all neural network modules.
+class LinearRegressionModel(
+    nn.Module
+):  # nn.Module : The base class of all neural networks in PyTorch
     def __init__(self):
         super().__init__()
-        self.weight = nn.parameter(
-            torch.randn(1, dtype=torch.float, requires_grad=True)
-        )
-        self.bias = nn.parameter(torch.randn(1, requires_grad=True, dtype=torch.float))
 
-        def forward(self, x: torch.Tensor) -> torch.Tensor:
-            return self.weight * x + bias
+        self.weight = nn.Parameter(torch.randn(1, dtype=torch.float))
+
+        self.bias = nn.Parameter(torch.randn(1, dtype=torch.float))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.weight * x + self.bias
+
+
+# Checking the parameters
+torch.manual_seed(42)
+
+model_00 = LinearRegressionModel()
+
+print(list(model_00.parameters()))
