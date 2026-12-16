@@ -62,3 +62,6 @@ torch.manual_seed(42)
 model_00 = LinearRegressionModel()
 
 print(list(model_00.parameters()))
+print(
+    model_00.state_dict()
+)  # OrderedDict({'weight': tensor([0.3367]), 'bias': tensor([0.1288])})
