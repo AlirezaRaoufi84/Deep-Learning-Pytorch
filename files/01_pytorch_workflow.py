@@ -37,6 +37,7 @@ def plot_pred(train_data, train_labels, test_data, test_labels, prediction):
     plt.show()
 
 
+# testing plot
 plot_pred(x_train, y_train, x_test, y_test, None)
 
 
@@ -68,8 +69,7 @@ print(
 
 # Predition
 with torch.inference_mode():
-    y_preds = model_00(x_test)
-
+    y_preds = model_00(x_test)  # or y_preds = model_00(x_test)
 print(y_preds)
 
 plot_pred(x_train, y_train, x_test, y_test, prediction=y_preds)
