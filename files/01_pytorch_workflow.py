@@ -73,3 +73,14 @@ with torch.inference_mode():
 print(y_preds)
 
 plot_pred(x_train, y_train, x_test, y_test, prediction=y_preds)
+
+# Training the model
+
+# Setting up a loss function
+mae_loss = torch.nn.L1Loss()
+# Setting up an optimizer
+optimizer = torch.optim.SGD(
+    params=model_00.parameters(), lr=0.01
+)  # lr => learning rate
+
+# Building a training loop
