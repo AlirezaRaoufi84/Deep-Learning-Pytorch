@@ -66,4 +66,8 @@ print(
     model_00.state_dict()
 )  # OrderedDict({'weight': tensor([0.3367]), 'bias': tensor([0.1288])})
 
-# 5.36 hours in
+# Predition
+with torch.inference_mode():
+    y_preds = model_00(x_test)
+
+print(y_preds)
