@@ -27,7 +27,7 @@ print(len(x_train), len(y_train), len(y_test), len(y_test))  # 40 40 10 10
 
 
 # Visualize data.
-def plot(train_data, train_labels, test_data, test_labels, prediction):
+def plot_pred(train_data, train_labels, test_data, test_labels, prediction):
     plt.figure(figsize=(10, 7))
     plt.scatter(train_data, train_labels, c="blue", s=4, label="Training data")
     plt.scatter(test_data, test_labels, c="red", s=4, label="Testing data")
@@ -37,7 +37,7 @@ def plot(train_data, train_labels, test_data, test_labels, prediction):
     plt.show()
 
 
-plot(x_train, y_train, x_test, y_test, None)
+plot_pred(x_train, y_train, x_test, y_test, None)
 
 
 # Building model
@@ -71,3 +71,5 @@ with torch.inference_mode():
     y_preds = model_00(x_test)
 
 print(y_preds)
+
+plot_pred(x_train, y_train, x_test, y_test, prediction=y_preds)
