@@ -116,3 +116,6 @@ with torch.inference_mode():
     y_preds_new = model_00(x_test)
 print(y_preds_new)
 plot_pred(x_train, y_train, x_test, y_test, prediction=y_preds_new)
+
+print(w, bias)  # 0.7 0.3
+print(model_00.state_dict())  # 'weight': tensor([0.6481]), 'bias': tensor([0.2318]
