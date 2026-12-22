@@ -84,7 +84,7 @@ optimizer = torch.optim.SGD(
 )  # lr => learning rate
 
 # Building a training loop
-epochs = 1
+epochs = 120
 
 for epoch in range(epochs):
     # set the model to training mode
@@ -93,6 +93,7 @@ for epoch in range(epochs):
     y_preds = model_00(x_train)
     # 2
     loss = mae_loss(y_preds, y_train)
+    print(f"loss is {loss.item():.4f} in epoch Nu:{epoch}")
     # 3
     optimizer.zero_grad()
     # 4
@@ -100,3 +101,9 @@ for epoch in range(epochs):
     # 5
     optimizer.step()
     # model_00.eval()
+
+with torch.inference_mode():
+    y_preds_new = model_00(x_test)
+print(y_preds_new)
+
+plot_pred(x_train, y_train, x_test, y_test, prediction=y_preds_new)
