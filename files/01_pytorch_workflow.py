@@ -107,3 +107,13 @@ with torch.inference_mode():
 print(y_preds_new)
 
 plot_pred(x_train, y_train, x_test, y_test, prediction=y_preds_new)
+
+# after training loops
+
+print(list(model_00.parameters()))
+"""[Parameter containing:
+tensor([0.6949], requires_grad=True), Parameter containing:
+tensor([0.2148], requires_grad=True)]"""
+print(
+    model_00.state_dict()
+)  # OrderedDict({'weight': tensor([0.6949]), 'bias': tensor([0.2148])})
