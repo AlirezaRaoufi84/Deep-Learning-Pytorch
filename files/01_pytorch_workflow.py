@@ -144,3 +144,5 @@ with torch.inference_mode():
     predictions = loaded_model(x_test)
 
 plot_pred(x_train, y_train, x_test, y_test, prediction=predictions)
+
+# 8:40 hours in
