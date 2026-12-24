@@ -120,4 +120,5 @@ plot_pred(x_train, y_train, x_test, y_test, prediction=y_preds_new)
 print(w, bias)  # 0.7 0.3
 print(model_00.state_dict())  # 'weight': tensor([0.6481]), 'bias': tensor([0.2318]
 
-# 7:23 hours in
+# Saving a model in pytorch.
+torch.save(model_00, f="../models/model_00 PyTorch workflow.pth")
