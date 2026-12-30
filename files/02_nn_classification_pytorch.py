@@ -48,3 +48,5 @@ class circleModel(nn.Module):
 
 
 model_01 = circleModel().to(device=device)
+
+# 9:46 hours in
