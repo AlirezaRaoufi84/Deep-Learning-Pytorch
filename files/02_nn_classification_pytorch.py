@@ -1,0 +1,20 @@
+# Neural network classification with PyTorch.
+
+import torch
+from torch import nn  # Neutral network
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import sklearn
+from sklearn.datasets import make_circles
+
+n_sample = 1000
+x, y = make_circles(n_samples=n_sample, random_state=42, noise=0.03)
+print(len(x), len(y))  # 1000 1000
+
+df = pd.DataFrame({"X1": x[:, 0], "X2": x[:, 1], "Label": y})
+
+df.head(5)
+
+# Visualize.
+plt.scatter(x=x[:, 0], y=x[:, 1], c=y)
