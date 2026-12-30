@@ -18,3 +18,9 @@ df.head(5)
 
 # Visualize.
 plt.scatter(x=x[:, 0], y=x[:, 1], c=y)
+
+# getting data ready
+x.shape, y.shape  #  (1000, 2) , (1000,)
+x = torch.from_numpy(x).type(torch.float)
+y = torch.from_numpy(y).type(torch.float)
+print(type(x), x.dtype, y.dtype)  # <class 'torch.Tensor'> torch.float32 torch.float32
