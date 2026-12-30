@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import sklearn
+from sklearn.model_selection import train_test_split
 from sklearn.datasets import make_circles
 
 n_sample = 1000
@@ -24,3 +25,8 @@ x.shape, y.shape  #  (1000, 2) , (1000,)
 x = torch.from_numpy(x).type(torch.float)
 y = torch.from_numpy(y).type(torch.float)
 print(type(x), x.dtype, y.dtype)  # <class 'torch.Tensor'> torch.float32 torch.float32
+
+x_train, x_test, y_train, y_test = train_test_split(
+    x, y, random_state=42, test_size=0.2
+)  # 0.2 => 20% of data for testing
+print(len(x_train), len(x_test), len(y_train), len(y_test))  # 800 200 800 200
