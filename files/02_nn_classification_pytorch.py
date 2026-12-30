@@ -30,3 +30,21 @@ x_train, x_test, y_train, y_test = train_test_split(
     x, y, random_state=42, test_size=0.2
 )  # 0.2 => 20% of data for testing
 print(len(x_train), len(x_test), len(y_train), len(y_test))  # 800 200 800 200
+
+# build the model
+device = "cuda" if torch.cuda.is_available() else "cpu"
+
+
+class circleModel(nn.Module):
+    def __init__(self):
+        super().__init__()
+        # We now create two `nn.linear` layers capable of handling the shapes of our data
+        self.layer1 = nn.Linear(in_features=2, out_features=8)
+        self.layer2 = nn.Linear(in_features=8, out_features=1)
+
+    # it's time for the forward method.
+    def forward(self, x):
+        return self.layer2(self.layer1(x))
+
+
+model_01 = circleModel().to(device=device)
