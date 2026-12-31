@@ -49,4 +49,16 @@ class circleModel(nn.Module):
 
 model_01 = circleModel().to(device=device)
 
-# 9:46 hours in
+# rebuilding the model above using 'nn.sequential()'
+model_01 = nn.Sequential(
+    nn.Linear(in_features=2, out_features=8), nn.Linear(in_features=8, out_features=1)
+).to(device=device)
+
+"""
+Sequential(
+  (0): Linear(in_features=2, out_features=8, bias=True)
+  (1): Linear(in_features=8, out_features=1, bias=True)
+)"""
+
+### if I want to have more control over our subclasses and nn structure => nn.Module()
+### if I`m building an strait-forward nn => nn.Sequential() `
