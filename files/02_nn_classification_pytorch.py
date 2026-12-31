@@ -71,24 +71,16 @@ with torch.inference_mode():
     untrain_pred = model_01(x_test.to(device=device))
 print(f"Length of test sample: {len(x_test)}, shape: {x_test.shape}")
 print(f"Length of prediction: {len(untrain_pred)}, shape: {untrain_pred.shape}")
-print(f"\nFirst 10 predictions:\n{untrain_pred[:10]}")
+print(f"\nFirst 10 predictions:\n{torch.round(untrain_pred[:10])}")
 print(f"\nFirst 10 labels:\n{y_test[:10]}")
 
-"""
-Length of test sample: 200, shape: torch.Size([200, 2])
-Length of prediction: 200, shape: torch.Size([200, 1])
+# set up loss function & optimizer
+loss_fn = nn.BCEWithLogitsLoss()
+optimizer = torch.optim.SGD(params=model_01.parameters(), lr=0.01)
 
-First 10 predictions:
-tensor([[ 0.0563],
-        [ 0.0185],
-        [ 0.0296],
-        [ 0.0643],
-        [-0.1700],
-        [-0.1915],
-        [-0.1397],
-        [-0.1894],
-        [ 0.0380],
-        [ 0.0138]])
 
-First 10 labels:
-tensor([1., 0., 1., 0., 1., 1., 0., 0., 1., 0.])"""
+# calculate accuracy (manual)
+def accuracy_fn(y_true, y_pred):
+    correct = torch.eq(y_true, y_pred).sum().item()
+    acc = (correct / len(y_pred)) * 100
+    return acc
