@@ -86,4 +86,10 @@ def accuracy_fn(y_true, y_pred):
     return acc
 
 
-# 10:22 hours in
+model_01.eval()
+with torch.inference_mode():
+    y_logits = model_01(x_test)
+# turn model logits to prediction Probabilities
+y_pred_probs = torch.sigmoid(y_logits)
+# now we can round it to make our prediction the same look as our real y
+torch.round(y_pred_probs)
