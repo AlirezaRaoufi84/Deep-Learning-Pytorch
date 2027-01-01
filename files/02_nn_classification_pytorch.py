@@ -102,3 +102,14 @@ print(torch.eq(y_pred_labels.squeeze(), y_pred_labels.squeeze()))
 y_pred.squeeze()
 
 # Building a training and testing loop
+torch.manual_seed(42)
+epochs = 150  # number of epochs
+# set data to wanted device
+x_train, y_train, x_test, y_test = (
+    x_train.to(device=device),
+    y_train.to(device=device),
+    x_test.to(device=device),
+    y_test.to(device=device),
+)
+
+# train and evaluation loop
