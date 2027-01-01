@@ -92,4 +92,16 @@ with torch.inference_mode():
 # turn model logits to prediction Probabilities
 y_pred_probs = torch.sigmoid(y_logits)
 # now we can round it to make our prediction the same look as our real y
-torch.round(y_pred_probs)
+torch.round(y_pred_probs[:10])
+
+"""
+tensor([[1.],
+        [1.],
+        [0.],
+        [1.],
+        [0.],
+        [0.],
+        [1.],
+        [1.],
+        [0.],
+        [1.]])"""
