@@ -138,7 +138,12 @@ for epoch in range(epochs):
         test_loss = loss_fn(test_logit, y_test)
         test_acc = accuracy_fn(y_true=y_test, y_pred=test_pred)
 
-        if epoch & 10 == 0:
+        if epoch % 15 == 0:
             print(
                 f"Epoch: {epoch} = Loss: {loss:.5f}, Accuracy: {acc:.2f}% & Test loos: {test_loss:.5f}, Test accuracy {test_acc:.2f}%"
             )
+
+## we see our model is not learning anything
+## so the best step now is to visualize our data
+
+# 11:06 hours in
