@@ -94,5 +94,11 @@ y_pred_probs = torch.sigmoid(y_logits)
 # now we can round it to make our prediction the same look as our real y
 y_pred = torch.round(y_pred_probs)
 
-# in full
-## y_pred_labels = torch.round(torch.sigmoid(model_01(x_test)))
+# in full (one line)
+y_pred_labels = torch.round(torch.sigmoid(model_01(x_test)))
+
+# check for equality
+print(torch.eq(y_pred_labels.squeeze(), y_pred_labels.squeeze()))
+y_pred.squeeze()
+
+# Building a training and testing loop
