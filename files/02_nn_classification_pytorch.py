@@ -113,3 +113,32 @@ x_train, y_train, x_test, y_test = (
 )
 
 # train and evaluation loop
+for epoch in range(epochs):
+    model_01.train()
+    # forward pass
+    y_logits = model_01(x_train).squeeze()
+    y_pred = torch.round(torch.sigmoid(y_logits))
+    # calculatethe loss & accuracy
+    loss = loss_fn(y_logits, y_train)
+    acc = accuracy_fn(y_true=y_train, y_pred=y_pred)
+    # Optimize zero grad.
+    optimizer.zero_grad()
+    # loss backwards
+    loss.backward()
+    # optimizer step (sgd)
+    optimizer.step()
+
+    # Testing
+
+    model_01.eval()
+    with torch.inference_mode():
+        test_logit = model_01(x_test).squeeze()
+        test_pred = torch.round(torch.sigmoid(test_logit))
+
+        test_loss = loss_fn(test_logit, y_test)
+        test_acc = accuracy_fn(y_true=y_test, y_pred=test_pred)
+
+        if epoch & 10 == 0:
+            print(
+                f"Epoch: {epoch} = Loss: {loss:.5f}, Accuracy: {acc:.2f}% & Test loos: {test_loss:.5f}, Test accuracy {test_acc:.2f}%"
+            )
